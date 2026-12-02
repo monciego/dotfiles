@@ -3,5 +3,6 @@
   "textFontFamily": "Inter",
   "monospaceFontFamily": "Courier New",
   "nativeMenus": false,
-  "cssTheme": "Obsidian gruvbox"
+  "cssTheme": "Obsidian gruvbox",
+  "showRibbon": true
 }
