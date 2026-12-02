@@ -31,6 +31,7 @@ nvim/
 │       ├── grug-far.lua         -- Project-wide search and replace
 │       ├── lazygit.lua          -- LazyGit integration
 │       ├── linting.lua          -- nvim-lint
+│       ├── multicursor.lua      -- gl / gL / ga multiple cursors (same keys as Zed)
 │       ├── lsp.lua              -- LSP + Mason
 │       ├── lualine.lua          -- Statusline
 │       ├── neotree.lua          -- File explorer
@@ -101,6 +102,11 @@ Leader key is `<Space>`.
 | `<leader>lg`                               | Normal        | Open LazyGit                                                         |
 | `<leader>tt` / `<leader>tf`                | Normal        | Test nearest / test file                                             |
 | `<leader>rr` / `<leader>rq`                | Normal        | Compile & run current file (C, Go, Rust) / close runner pane         |
+| `gl` / `gL` / `ga`                         | Normal/Visual | Add cursor at next / previous / every match (Esc = one cursor again) |
+| `gA` / `gf`                                | Normal        | All references / project symbols (Zed keys; `gF` still opens file)   |
+| `<M-v>` / `<M-h>` / `<M-x>s`               | Normal        | Split right / split down / close split (same as Zed)                 |
+| `<M-r>` / `<M-b>`                          | Normal        | Toggle file tree (right) / OpenCode panel (left), like Zed's docks   |
+| `<leader>pe`                               | Normal        | Project errors in Trouble (same as Zed)                              |
 | `<leader>do`                               | Normal        | Toggle diagnostics                                                   |
 | `<leader>ip`                               | Normal        | Preview image under cursor                                           |
 | `s` / `S`                                  | Normal        | Flash jump / select treesitter node                                  |
