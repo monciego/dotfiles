@@ -2,10 +2,23 @@ return {
 	"nickjvandyke/opencode.nvim",
 	version = "*", -- Latest stable release
 	config = function()
+		-- OpenCode runs in a side panel on the left, like Zed's agent panel
+		local opencode_cmd = "opencode --port"
+		local panel_opts = { win = { position = "left", enter = false } }
+
 		---@type opencode.Opts
 		vim.g.opencode_opts = {
-			-- Your configuration, if any; goto definition on the type for details
+			server = {
+				start = function()
+					require("snacks.terminal").open(opencode_cmd, panel_opts)
+				end,
+			},
 		}
+
+		-- Alt-b: show/hide the OpenCode panel (Zed alt-b toggles the left dock)
+		vim.keymap.set({ "n", "t" }, "<M-b>", function()
+			require("snacks.terminal").toggle(opencode_cmd, panel_opts)
+		end, { desc = "Toggle OpenCode panel (Zed alt-b)" })
 
 		-- Recommended/example keymaps
 		vim.keymap.set({ "n", "x" }, "<C-a>", function()
