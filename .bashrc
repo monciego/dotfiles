@@ -58,3 +58,7 @@ export PATH
 
 # rust
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
+. "$HOME/.config/laravel-cli/env.sh"
+
+export PATH="$HOME/.laravel/bin:$PATH"
