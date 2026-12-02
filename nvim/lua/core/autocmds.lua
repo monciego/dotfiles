@@ -60,3 +60,23 @@ api.nvim_create_autocmd("FileType", {
 		})
 	end,
 })
+
+-- Like Zed's vim.toggle_relative_line_numbers: absolute numbers while typing,
+-- relative numbers everywhere else
+local numbertoggle = vim.api.nvim_create_augroup("NumberToggle", { clear = true })
+vim.api.nvim_create_autocmd({ "InsertEnter" }, {
+	group = numbertoggle,
+	callback = function()
+		if vim.wo.number then
+			vim.wo.relativenumber = false
+		end
+	end,
+})
+vim.api.nvim_create_autocmd({ "InsertLeave" }, {
+	group = numbertoggle,
+	callback = function()
+		if vim.wo.number then
+			vim.wo.relativenumber = true
+		end
+	end,
+})

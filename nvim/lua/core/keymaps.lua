@@ -113,3 +113,15 @@ vim.keymap.set("n", "<leader>ss", ":mksession! .session.vim<CR>", { noremap = tr
 vim.keymap.set("n", "<leader>sl", ":source .session.vim<CR>", { noremap = true, silent = false })
 
 vim.keymap.set("n", "<leader>lz", "<cmd>Lazy<CR>", { desc = "Open Lazy.nvim" })
+
+-- ── Same keys as Zed (~/dotfiles/zed/keymap.json) ─────────────────────────────
+-- Multi-cursor keys (gl / gL / ga) live in plugins/multicursor.lua,
+-- Alt-b (OpenCode panel) in plugins/opencode.lua.
+vim.keymap.set("n", "<M-v>", "<C-w>v", { desc = "Split right (Zed alt-v)" })
+vim.keymap.set("n", "<M-h>", "<C-w>s", { desc = "Split down (Zed alt-h)" })
+vim.keymap.set("n", "<M-x>s", "<cmd>close<CR>", { desc = "Close split (Zed alt-x s)" })
+vim.keymap.set("n", "<M-r>", "<cmd>Neotree toggle<CR>", { desc = "Toggle file tree, right side (Zed alt-r)" })
+vim.keymap.set("n", "gA", "<cmd>Telescope lsp_references<CR>", { desc = "Find all references (Zed g A)" })
+-- Replaces Vim's gf (go to file under cursor); gF still does that
+vim.keymap.set("n", "gf", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", { desc = "Project symbols (Zed g f)" })
+vim.keymap.set("n", "<leader>pe", "<cmd>Trouble diagnostics toggle<CR>", { desc = "Project errors (Zed space p e)" })
